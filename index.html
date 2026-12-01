@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#14100c">
+  <title>Sorteo - Betos Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo" aria-hidden="true">🍺</div>
+      <div>
+        <h1>Betos Bar</h1>
+        <p>Reconquista</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Participá del sorteo</h2>
+      <p>Elegí tu pack, cuantas más chances, más posibilidades de ganar.</p>
+    </section>
+
+    <section class="cronometro" aria-live="off">
+      <p>El sorteo cierra en</p>
+      <div class="timer" id="timer">
+        <div class="timer-box"><b id="dias">00</b><small>días</small></div>
+        <div class="timer-box"><b id="horas">00</b><small>horas</small></div>
+        <div class="timer-box"><b id="minutos">00</b><small>min</small></div>
+        <div class="timer-box"><b id="segundos">00</b><small>seg</small></div>
+      </div>
+    </section>
+
+    <h3 class="section-title">Elegí tu pack de chances</h3>
+    <form id="formPaquetes" class="paquetes">
+      <!-- Los paquetes se generan desde app.js (PAQUETES) -->
+    </form>
+
+    <section class="pasos">
+      <h3 class="section-title">¿Cómo participo?</h3>
+      <ol>
+        <li><span class="n">1</span><span><strong>Elegí tu pack</strong> y completá tus datos.</span></li>
+        <li><span class="n">2</span><span><strong>Transferí</strong> el monto al alias que te mostramos.</span></li>
+        <li><span class="n">3</span><span><strong>Enviá el comprobante</strong> por WhatsApp y listo, ya participás.</span></li>
+      </ol>
+    </section>
+
+    <p class="legal-link"><a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a></p>
+  </main>
+
+  <!-- BARRA DE COMPRA FIJA -->
+  <div class="checkout">
+    <div class="checkout-inner">
+      <div class="checkout-resumen" id="footerText"></div>
+      <button type="button" class="btn" id="btnComprar">Comprar ahora</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE COMPRA -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-content">
+      <div id="vistaForm">
+        <div class="modal-header">
+          <h2 id="modalTitulo">Completá tus datos</h2>
+          <button type="button" class="close-btn" id="btnCerrarX" aria-label="Cerrar">✕</button>
+        </div>
+
+        <div class="resumen-pago">
+          <div><small>Pack elegido</small><b id="packModal">30 chances</b></div>
+          <div class="monto" id="montoModal">$20.000</div>
+        </div>
+
+        <div class="datos-cbu">
+          <div>
+            <small>Transferí a este alias</small>
+            <b class="js-alias">[TU.ALIAS.AQUI]</b>
+            <small>Titular: <span class="js-titular">[Nombre del Titular]</span></small>
+          </div>
+          <button type="button" class="btn btn-sm" data-copy>Copiar</button>
+        </div>
+
+        <form id="formSorteo" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre y apellido</label>
+            <input type="text" id="nombre" name="nombre" required maxlength="60" autocomplete="name" placeholder="Ej: Juan Pérez">
+          </div>
+          <div class="field">
+            <label for="direccion">Dirección (calle y número)</label>
+            <input type="text" id="direccion" name="direccion" required maxlength="50" autocomplete="off" placeholder="Ej: Belgrano 1234">
+            <p class="hint">También sirve una calle numerada, por ejemplo: 106 665</p>
+          </div>
+          <div class="field">
+            <label for="barrio">Barrio</label>
+            <input type="text" id="barrio" name="barrio" required maxlength="40" autocomplete="off" placeholder="Ej: Centro">
+          </div>
+          <div class="field">
+            <label for="celular">Celular</label>
+            <input type="tel" id="celular" name="celular" required maxlength="15" inputmode="tel" autocomplete="tel" placeholder="Ej: 3482 123456">
+          </div>
+          <div class="field">
+            <label for="dni3">Últimos 3 dígitos del DNI</label>
+            <input type="text" id="dni3" name="dni3" required inputmode="numeric" maxlength="3" autocomplete="off" placeholder="Ej: 123">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="contacto_extra">No completar este campo</label>
+            <input type="text" id="contacto_extra" name="contacto_extra" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="acepto" required>
+            <label for="acepto">Acepto los <a href="terminos.html" target="_blank" rel="noopener">términos y condiciones</a>.</label>
+          </div>
+          <button type="submit" id="btnEnviar" class="btn">Registrar mi participación</button>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+      </div>
+
+      <!-- ÉXITO -->
+      <div class="success-msg" id="mensajeExito">
+        <div class="success-icon" aria-hidden="true">🎉</div>
+        <h3 id="exitoTitulo">¡Felicitaciones!</h3>
+        <p>Tus chances ya están reservadas.</p>
+        <div class="success-resumen">
+          <div><small>Chances</small><b id="chancesExito">0</b></div>
+          <div><small>Total</small><b id="montoExito">$0</b></div>
+        </div>
+        <div class="ultimo-paso">
+          <strong>Último paso:</strong> enviá el comprobante de la transferencia por WhatsApp para entrar al sorteo.
+        </div>
+        <a href="#" class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">📲 Enviar comprobante</a>
+        <button type="button" class="btn btn-ghost" id="btnCerrarExito">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin - Sorteo Betos Bar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="admin-container">
+    <h1 class="admin-title">⚙️ Panel de administración</h1>
+
+    <!-- LOGIN -->
+    <div class="panel" id="loginBox">
+      <div class="field field-first">
+        <label for="passInput">Contraseña de administrador</label>
+        <input type="password" id="passInput" placeholder="Contraseña" autocomplete="current-password">
+      </div>
+      <button class="btn mt-1" id="btnLogin">Ingresar</button>
+    </div>
+
+    <!-- PANEL -->
+    <div class="panel oculto" id="adminPanel">
+      <div class="stats">
+        <div class="stat-card"><h3>Chances pagadas</h3><p id="statPagados">0</p></div>
+        <div class="stat-card"><h3>Participantes únicos</h3><p id="statPersonas">0</p></div>
+      </div>
+
+      <div class="admin-actions">
+        <button class="btn" id="btnSortear">🎲 Ejecutar sorteo ahora</button>
+        <button class="btn btn-ghost" id="btnActualizar">Actualizar datos</button>
+      </div>
+      <div class="loader" id="loader">Buscando datos en Google Sheets...</div>
+
+      <div class="ganador-box" id="ganadorBox">
+        <h2>🏆 ¡Tenemos ganador!</h2>
+        <div id="ganadorDatos"></div>
+        <p class="ganador-nota">Sorteo realizado con éxito. Podés sacar captura de pantalla.</p>
+      </div>
+    </div>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
