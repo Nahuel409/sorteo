@@ -133,7 +133,6 @@ function filaCompra(c) {
     celda("Nombre", c.nombre, "nombre"),
     celda("Celular", c.celular),
     celda("DNI", `***${c.dni3}`),
-    celda("Dirección", c.direccion),
     celda("Pack", pack),
     tdEstado,
     tdAcc
@@ -149,7 +148,7 @@ function renderTabla() {
     if (filtro === "PENDIENTE" && c.estado === "PAGADO") return false;
     if (filtro === "PAGADO" && c.estado !== "PAGADO") return false;
     if (!q) return true;
-    const t = norm(`${c.nombre} ${c.direccion} ${c.celular} ${c.dni3} ${c.id}`);
+    const t = norm(`${c.nombre} ${c.celular} ${c.dni3} ${c.id}`);
     return t.includes(q) || t.replace(/ /g, "").includes(qSinEspacios);
   });
 

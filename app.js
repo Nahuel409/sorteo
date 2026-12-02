@@ -26,7 +26,6 @@ const dinero = (n) => "$" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 /* ---------- Reglas de validación ---------- */
 const L = "A-Za-zÀ-ÖØ-öø-ÿ"; // letras (con tildes y ñ)
 const RE_NOMBRE = new RegExp(`^[${L}]{2,}(?: [${L}]{2,})+$`);                 // nombre y apellido
-const RE_CALLE  = new RegExp(`^[${L}0-9]+(?: [${L}0-9]+)* \\d{1,6}$`);         // calle (letras y/o números) + altura
 
 let seleccion = PAQUETES[1];
 let cierreActivo = true;
@@ -155,7 +154,7 @@ function leerPendiente() {
   } catch { return null; }
 }
 function linkWhatsApp(p) {
-  const texto = `¡Hola! Soy ${p.nombre}. Me anoté en el sorteo con el pack de ${p.chances} chances (${dinero(p.precio)}). Ahora hago la transferencia y en un ratito te mando el comprobante por acá.`;
+  const texto = `¡Hola! Soy ${p.nombre}. Me anoté en el sorteo con el pack de ${p.chances} chances (${dinero(p.precio)}). Te paso el comprobante de la transferencia.`;
   return `https://wa.me/${CONFIG.WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
 }
 function actualizarBanner() {
@@ -179,7 +178,6 @@ $("btnVerPendiente").addEventListener("click", () => { const p = leerPendiente()
 /* ---------- Limpieza de caracteres mientras se escribe ---------- */
 const FILTROS = {
   nombre:    new RegExp(`[^${L} ]`, "g"),       // solo letras y espacios
-  direccion: new RegExp(`[^${L}0-9 ]`, "g"),    // letras, números y espacios
   celular:   /[^\d ]/g,                         // solo números y espacios
   dni3:      /\D/g                              // solo números
 };
@@ -204,12 +202,10 @@ $("formSorteo").addEventListener("submit", async (e) => {
 
   const f = new FormData(e.target);
   const nombre  = limpiar(f.get("nombre"));
-  const calle   = limpiar(f.get("direccion"));
   const celular = limpiar(f.get("celular"));
   const dni3    = limpiar(f.get("dni3"));
 
   if (!RE_NOMBRE.test(nombre) || nombre.length > 60) return mostrarError("Escribí tu nombre y apellido, solo con letras.");
-  if (!RE_CALLE.test(calle) || calle.length > 50) return mostrarError("Escribí calle y número. Ej: Belgrano 1234 o 106 665.");
   const digitosCel = celular.replace(/ /g, "");
   if (!/^[\d ]+$/.test(celular) || digitosCel.length < 8 || digitosCel.length > 13) return mostrarError("Escribí tu celular solo con números. Ej: 3482 123456.");
   if (!/^\d{3}$/.test(dni3)) return mostrarError("Ingresá exactamente 3 números del DNI.");
@@ -221,7 +217,6 @@ $("formSorteo").addEventListener("submit", async (e) => {
 
   const datos = {
     nombre,
-    direccion: calle,
     celular,
     dni3,
     cantidad: seleccion.chances,
