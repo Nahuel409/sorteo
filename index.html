@@ -22,6 +22,11 @@
       </div>
     </header>
 
+    <div class="pendiente oculto" id="bannerPendiente">
+      <span>⏳ <strong>Te falta un paso:</strong> avisanos por WhatsApp para entrar al sorteo.</span>
+      <button type="button" class="btn btn-sm" id="btnVerPendiente">Continuar</button>
+    </div>
+
     <section class="hero">
       <h2>Participá del sorteo</h2>
       <p>Elegí tu pack, cuantas más chances, más posibilidades de ganar.</p>
@@ -88,16 +93,11 @@
         <form id="formSorteo" novalidate>
           <div class="field">
             <label for="nombre">Nombre y apellido</label>
-            <input type="text" id="nombre" name="nombre" required maxlength="60" autocomplete="name" placeholder="Nombre Apellido">
+            <input type="text" id="nombre" name="nombre" required maxlength="60" autocomplete="name" placeholder="Juan Pérez">
           </div>
           <div class="field">
             <label for="direccion">Dirección (calle y número)</label>
-            <input type="text" id="direccion" name="direccion" required maxlength="50" autocomplete="off" placeholder="Calle Altura">
-            <p class="hint">si son varios departamentos indicar tambien numero de puerta</p>
-          </div>
-          <div class="field">
-            <label for="barrio">Barrio</label>
-            <input type="text" id="barrio" name="barrio" required maxlength="40" autocomplete="off" placeholder="Barrio">
+            <input type="text" id="direccion" name="direccion" required maxlength="50" autocomplete="off" placeholder="Calle y Altura">
           </div>
           <div class="field">
             <label for="celular">Celular</label>
@@ -105,7 +105,7 @@
           </div>
           <div class="field">
             <label for="dni3">Últimos 3 dígitos del DNI</label>
-            <input type="text" id="dni3" name="dni3" required inputmode="numeric" maxlength="3" autocomplete="off" placeholder="123">
+            <input type="text" id="dni3" name="dni3" required inputmode="numeric" maxlength="3" autocomplete="off" placeholder="000">
           </div>
           <div class="hp" aria-hidden="true">
             <label for="contacto_extra">No completar este campo</label>
@@ -124,15 +124,27 @@
       <div class="success-msg" id="mensajeExito">
         <div class="success-icon" aria-hidden="true">🎉</div>
         <h3 id="exitoTitulo">¡Felicitaciones!</h3>
-        <p>Tus chances ya están reservadas.</p>
+        <p>Tus datos ya quedaron registrados.</p>
         <div class="success-resumen">
           <div><small>Chances</small><b id="chancesExito">0</b></div>
           <div><small>Total</small><b id="montoExito">$0</b></div>
         </div>
-        <div class="ultimo-paso">
-          <strong>Último paso:</strong> enviá el comprobante de la transferencia por WhatsApp para entrar al sorteo.
+        <div class="ultimo-paso aviso">
+          <strong>⚠️ Todavía no estás participando.</strong> Seguí estos 3 pasos, en este orden:
         </div>
-        <a href="#" class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">📲 Enviar comprobante</a>
+        <div class="pasos pasos-exito">
+          <ol>
+            <li><span class="n">1</span><span><strong>Primero, avisanos por WhatsApp.</strong> Tocá el botón verde de abajo: se abre el chat con el mensaje ya escrito, solo tenés que enviarlo. <em>Todavía no hace falta el comprobante.</em></span></li>
+            <li>
+              <span class="n">2</span>
+              <span><strong>Después, hacé la transferencia</strong> de <b id="montoPaso">$0</b> a este alias:
+                <span class="paso-alias"><b class="js-alias">[TU.ALIAS.AQUI]</b> <button type="button" class="btn btn-sm" data-copy>Copiar</button></span>
+              </span>
+            </li>
+            <li><span class="n">3</span><span><strong>Por último, mandá el comprobante</strong> en ese mismo chat de WhatsApp. ¡Y listo, ya participás!</span></li>
+          </ol>
+        </div>
+        <a href="#" class="btn btn-wa" id="waBtn" target="_blank" rel="noopener noreferrer">📲 Abrir WhatsApp y avisar</a>
         <button type="button" class="btn btn-ghost" id="btnCerrarExito">Cerrar</button>
       </div>
     </div>

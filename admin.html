@@ -17,7 +17,7 @@
     <h1 class="admin-title">⚙️ Panel de administración</h1>
 
     <!-- LOGIN -->
-    <div class="panel" id="loginBox">
+    <div class="panel panel-angosto" id="loginBox">
       <div class="field field-first">
         <label for="passInput">Contraseña de administrador</label>
         <input type="password" id="passInput" placeholder="Contraseña" autocomplete="current-password">
@@ -26,22 +26,49 @@
     </div>
 
     <!-- PANEL -->
-    <div class="panel oculto" id="adminPanel">
-      <div class="stats">
-        <div class="stat-card"><h3>Chances pagadas</h3><p id="statPagados">0</p></div>
-        <div class="stat-card"><h3>Participantes únicos</h3><p id="statPersonas">0</p></div>
+    <div class="oculto" id="adminPanel">
+      <div class="panel panel-angosto">
+        <div class="stats">
+          <div class="stat-card"><h3>Chances pagadas</h3><p id="statPagados">0</p></div>
+          <div class="stat-card"><h3>Participantes únicos</h3><p id="statPersonas">0</p></div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="btn" id="btnSortear">🎲 Ejecutar sorteo ahora</button>
+          <button class="btn btn-ghost" id="btnActualizar">Actualizar datos</button>
+        </div>
+        <div class="loader" id="loader">Buscando datos en Google Sheets...</div>
+
+        <div class="ganador-box" id="ganadorBox">
+          <h2>🏆 ¡Tenemos ganador!</h2>
+          <div id="ganadorDatos"></div>
+          <p class="ganador-nota">Sorteo realizado con éxito. Podés sacar captura de pantalla.</p>
+        </div>
       </div>
 
-      <div class="admin-actions">
-        <button class="btn" id="btnSortear">🎲 Ejecutar sorteo ahora</button>
-        <button class="btn btn-ghost" id="btnActualizar">Actualizar datos</button>
-      </div>
-      <div class="loader" id="loader">Buscando datos en Google Sheets...</div>
-
-      <div class="ganador-box" id="ganadorBox">
-        <h2>🏆 ¡Tenemos ganador!</h2>
-        <div id="ganadorDatos"></div>
-        <p class="ganador-nota">Sorteo realizado con éxito. Podés sacar captura de pantalla.</p>
+      <!-- TABLA DE PARTICIPANTES -->
+      <div class="panel">
+        <h2 class="tabla-titulo">Participantes</h2>
+        <div class="toolbar">
+          <input type="search" class="input" id="buscador" placeholder="Buscar por nombre, celular o DNI" autocomplete="off">
+          <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="filtro activo" data-filtro="TODOS">Todos <span id="cntTodos">0</span></button>
+            <button type="button" class="filtro" data-filtro="PENDIENTE">Pendientes <span id="cntPendientes">0</span></button>
+            <button type="button" class="filtro" data-filtro="PAGADO">Pagados <span id="cntPagados">0</span></button>
+          </div>
+        </div>
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th><th>Nombre</th><th>Celular</th><th>DNI</th>
+                <th>Dirección</th><th>Pack</th><th>Estado</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="tablaBody"></tbody>
+          </table>
+        </div>
+        <p class="tabla-vacia oculto" id="tablaVacia">No hay resultados.</p>
       </div>
     </div>
   </main>

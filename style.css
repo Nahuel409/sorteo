@@ -259,9 +259,70 @@ button, input { font-family: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* ===== Compra pendiente / pasos de éxito ===== */
+.pendiente {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  background: rgba(245,165,36,.12); border: 1px solid var(--amber); border-radius: 14px;
+  padding: .75rem 1rem; margin-bottom: 1.25rem; font-size: .92rem;
+}
+.pendiente span { flex: 1; }
+.ultimo-paso.aviso { background: rgba(245,165,36,.12); border-color: var(--amber); }
+.ultimo-paso.aviso strong { color: var(--amber); }
+.pasos-exito { background: var(--card); text-align: left; margin-bottom: 1rem; }
+.pasos-exito li { margin-bottom: .9rem; }
+.pasos-exito .btn-sm { padding: .35rem .8rem; }
+.paso-alias { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: .4rem; }
+.paso-alias b { color: var(--text); word-break: break-all; }
+
 /* ===== Utilidades (reemplazan estilos en línea por seguridad CSP) ===== */
 .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 .field-first { margin-top: 0; }
 .mt-1 { margin-top: 1rem; }
 .mt-2 { margin-top: 2rem; }
 .oculto { display: none; }
+
+/* ===== Admin: tabla de participantes ===== */
+.admin-container { max-width: 1040px; }
+.panel-angosto { max-width: 560px; margin: 0 auto 1.25rem; }
+.tabla-titulo { margin: 0 0 1rem; font-size: 1.25rem; font-weight: 800; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+.input {
+  width: 100%; padding: .8rem .9rem; font-size: 1rem; color: var(--text);
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px;
+}
+.input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245,165,36,.2); }
+.toolbar .input { flex: 1 1 240px; width: auto; }
+.filtros { display: flex; gap: .4rem; flex-wrap: wrap; }
+.filtro {
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer;
+  padding: .55rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 600;
+}
+.filtro span { color: var(--muted); font-weight: 500; margin-left: .25rem; }
+.filtro.activo { background: var(--amber); border-color: var(--amber); color: #2a1304; }
+.filtro.activo span { color: #4a2f08; }
+
+.tabla-wrap { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.tabla th { text-align: left; color: var(--muted); font-weight: 600; font-size: .82rem; padding: .5rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabla td { padding: .7rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tabla tbody tr:hover { background: rgba(255,255,255,.03); }
+.tabla .nombre { font-weight: 700; }
+.tabla-vacia { text-align: center; color: var(--muted); padding: 1.5rem 0 .5rem; margin: 0; }
+
+.badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .78rem; font-weight: 800; white-space: nowrap; }
+.badge-pendiente { background: rgba(245,165,36,.16); color: var(--amber); }
+.badge-pagado { background: rgba(61,220,151,.16); color: var(--ok); }
+.badge-parcial { background: rgba(255,107,107,.16); color: var(--danger); }
+.btn-ok { background: var(--ok); color: #052e16; box-shadow: none; }
+.tabla .btn-sm { white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .tabla thead { display: none; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla tr { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .9rem .8rem; margin-bottom: .75rem; }
+  .tabla td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .3rem 0; border: 0; text-align: right; }
+  .tabla td::before { content: attr(data-label); color: var(--muted); font-size: .82rem; text-align: left; flex-shrink: 0; }
+  .tabla td.acciones { padding-top: .6rem; }
+  .tabla td.acciones::before { content: none; }
+  .tabla td.acciones .btn { width: 100%; padding: .8rem; font-size: 1rem; }
+}
